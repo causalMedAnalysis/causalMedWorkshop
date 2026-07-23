@@ -5,7 +5,7 @@ devtools::install_github("causalMedAnalysis/cmedR")
 library(cmedR)
 
 # load data
-load("https://github.com/causalMedAnalysis/causalMedWorkshop/raw/refs/heads/main/data/nlsy.rda")
+load(url("https://github.com/causalMedAnalysis/causalMedWorkshop/raw/refs/heads/main/data/nlsy.rda", open = "rb"))
 
 # specify variables
 C <- c("female", "black", "hispan", "famsize", "afqt3", "paredu", "parinc_prank")

@@ -5,7 +5,7 @@ devtools::install_github("causalMedAnalysis/cmedR")
 library(cmedR)
 
 # load data
-load("https://github.com/causalMedAnalysis/causalMedWorkshop/raw/refs/heads/main/data/immigration.rda")
+load(url("https://github.com/causalMedAnalysis/causalMedWorkshop/raw/refs/heads/main/data/immigration.rda", open = "rb"))
 
 # specify variables
 Y <- "immigr"
@@ -42,7 +42,7 @@ ne_spec <- list(
 
 # compute sim estimates
 simOut <- medsim(data = Brader, treatment = D, model_spec = ne_spec,
-                 boot = TRUE, boot_reps = 1000, seed = 1234)
+                 boot = TRUE, boot_reps = 10, seed = 1234)
 
 ### INVERSE PROBABILITY WEIGHTING ###
 
@@ -141,7 +141,7 @@ mne_spec <- list(
 
 # compute simulation estimates
 simMne <- medsim(data = Brader, treatment = D, model_spec = mne_spec,
-                 boot = TRUE, boot_reps = 1000, seed = 1234)
+                 boot = TRUE, boot_reps = 10, seed = 1234)
 
 ### INVERSE PROBABILITY WEIGHTING ###
 
@@ -205,7 +205,7 @@ linpathOut <- linpath(data = Brader, D = D, M = list(M1, M2), Y = Y, C = C,
 
 ### SIMULATION ###
 simPse <- medsim(data = Brader, treatment = D, model_spec = mne_spec,
-                 boot = TRUE, boot_reps = 1000, seed = 1234)
+                 boot = TRUE, boot_reps = 10, seed = 1234)
 
 ### INVERSE PROBABILITY WEIGHTING ###
 ipwPse <- ipwpath(data = Brader, D = D, M = list(M1, M2), Y = Y, C = C,
