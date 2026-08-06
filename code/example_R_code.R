@@ -22,7 +22,7 @@ rhs <- function(xs) paste(xs, collapse = "+")
 
 #compute linmod estimates
 linOut <- linmed(data = Brader, D = D, M = M, Y = Y, C = C,
-                 boot = TRUE, boot_reps = 1000, boot_seed = 1234)
+                 boot = TRUE, boot_reps = 100, boot_seed = 1234)
 
 ### SIMULATION ###
 
@@ -41,8 +41,8 @@ ne_spec <- list(
 )
 
 # compute sim estimates
-simOut <- medsim(data = Brader, treatment = D, model_spec = ne_spec,
-                 boot = TRUE, boot_reps = 10, seed = 1234)
+simOut <- medsim(data = Brader, treatment = D, model_spec = ne_spec, 
+                 num_sim = 100, boot = TRUE, boot_reps = 10, seed = 1234)
 
 ### INVERSE PROBABILITY WEIGHTING ###
 
@@ -54,7 +54,7 @@ dform_expanded <-  paste(D, "~", rhs(c(C, M)))
 ipwOut <- ipwmed(data = Brader, D = D, M = M, Y = Y, 
                  formula1_string = dform_reduced, 
                  formula2_string = dform_expanded, 
-                 boot = TRUE, boot_reps = 1000, boot_seed = 1234)
+                 boot = TRUE, boot_reps = 100, boot_seed = 1234)
 
 ### REGRESSION IMPUTATION ###
 
@@ -73,7 +73,7 @@ ymod_expanded <- lm(yform_expanded, data = Brader)
 # compute RI estimates
 impOut <- impmed(data = Brader, D = D, M = M, Y = Y, 
                  Y_models = list(ymod_reduced, ymod_expanded),
-                 boot = TRUE, boot_reps = 1000, boot_seed = 1234)
+                 boot = TRUE, boot_reps = 100, boot_seed = 1234)
 
 ### MR ESTIMATION ###
 
@@ -93,7 +93,7 @@ mrOut <- mrmed(data = Brader, D = D, Y = Y, M = M, C = C, d = 1, dstar = 0,
                D_MC_model = dform_expanded, 
                Y_DMC_model = yform, 
                Y_DC_model = aux_form,
-               boot = TRUE, boot_reps = 1000, boot_seed = 1234)
+               boot = TRUE, boot_reps = 100, boot_seed = 1234)
 
 ### DML ESTIMATION ###
 
@@ -118,7 +118,7 @@ M2 <- "emo"
 
 # compute estimates
 linMne <- linmed(data = Brader, D = D, M = list(M1, M2), Y = Y, C = C,
-                 boot = TRUE, boot_reps = 1000, boot_seed = 1234)
+                 boot = TRUE, boot_reps = 100, boot_seed = 1234)
 
 ### SIMULATION ###
 
@@ -141,7 +141,7 @@ mne_spec <- list(
 
 # compute simulation estimates
 simMne <- medsim(data = Brader, treatment = D, model_spec = mne_spec,
-                 boot = TRUE, boot_reps = 10, seed = 1234)
+                 num_sim = 100, boot = TRUE, boot_reps = 10, seed = 1234)
 
 ### INVERSE PROBABILITY WEIGHTING ###
 
@@ -153,7 +153,7 @@ dform_expanded_multM <- paste(D, "~", rhs(c(M1, M2, C)))
 ipwMne <- ipwmed(data = Brader, D = D, M = list(M1, M2), Y = Y,
                  formula1_string = dform_reduced,
                  formula2_string = dform_expanded_multM,
-                 boot = TRUE, boot_reps = 1000, boot_seed = 1234)
+                 boot = TRUE, boot_reps = 100, boot_seed = 1234)
 
 ### REGRESSION IMPUTATION ###
 
@@ -168,7 +168,7 @@ ymod_expanded_multM <- lm(yform_expanded_multM, data = Brader)
 # compute regression-imputation estimates
 impMne <- impmed(data = Brader, D = D, M = list(M1, M2), Y = Y,
                  Y_models = list(ymod_reduced, ymod_expanded_multM),
-                 boot = TRUE , boot_reps = 1000, boot_seed = 1234)
+                 boot = TRUE , boot_reps = 100, boot_seed = 1234)
 
 ### MR ESTIMATION ###
 
@@ -184,7 +184,7 @@ mrMne <- mrmed(data = Brader, D = D, M = list(M1, M2), Y = Y, C = C, d = 1, dsta
                D_MC_model = dform_expanded_multM,
                Y_DMC_model = yform_multM,
                Y_DC_model = aux_form,
-               boot = TRUE, boot_reps = 1000, boot_seed = 1234)
+               boot = TRUE, boot_reps = 100, boot_seed = 1234)
 
 ### DML ESTIMATION ###
 
@@ -201,19 +201,19 @@ dmlMne <- dmlmed(data = Brader, D = D, M = list(M1, M2), Y = Y, C = C, d = 1, ds
 
 ### LINEAR MODELING ###
 linpathOut <- linpath(data = Brader, D = D, M = list(M1, M2), Y = Y, C = C,
-                      boot = TRUE, boot_reps = 1000, boot_seed = 1234)
+                      boot = TRUE, boot_reps = 100, boot_seed = 1234)
 
 ### SIMULATION ###
 simPse <- medsim(data = Brader, treatment = D, model_spec = mne_spec,
-                 boot = TRUE, boot_reps = 10, seed = 1234)
+                 num_sim = 100, boot = TRUE, boot_reps = 10, seed = 1234)
 
 ### INVERSE PROBABILITY WEIGHTING ###
 ipwPse <- ipwpath(data = Brader, D = D, M = list(M1, M2), Y = Y, C = C,
-                  boot = TRUE, boot_reps = 1000, boot_seed = 1234)
+                  boot = TRUE, boot_reps = 100, boot_seed = 1234)
 
 ### MR ESTIMATION ###
 mrPse <- mrpath(data = Brader, D = D, M = list(M1, M2), Y = Y, C = C, d = 1, dstar = 0,
-                boot = TRUE, boot_reps = 1000, boot_seed = 1234)
+                boot = TRUE, boot_reps = 100, boot_seed = 1234)
 
 ### DML ESTIMATION ###
 dmlPse <- dmlpath(data = Brader, D = D, M = list(M1, M2), Y = Y, C = C, d = 1, dstar = 0,
